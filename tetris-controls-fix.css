@@ -1,0 +1,101 @@
+/* 强制显示控制手柄的修复样式 */
+.mobile-controls {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 20px auto !important;
+    padding: 15px 10px !important;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    flex-shrink: 0 !important;
+    width: 100% !important;
+    max-width: 500px !important;
+    position: relative !important;
+    z-index: 1000 !important;
+    background: rgba(0, 0, 0, 0.5) !important;
+    border-radius: 10px;
+    min-height: 180px !important;
+    box-sizing: border-box;
+    align-self: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.control-pad {
+    display: flex !important;
+    visibility: visible !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+    width: 100%;
+}
+
+.control-row {
+    display: flex !important;
+    visibility: visible !important;
+    gap: 8px;
+    justify-content: center;
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.control-btn {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: clamp(60px, 15vw, 80px) !important;
+    height: clamp(60px, 15vw, 80px) !important;
+    font-size: clamp(18px, 4.5vw, 28px) !important;
+    border: 3px solid #4CAF50 !important;
+    border-radius: 10px;
+    background: rgba(76, 175, 80, 0.9) !important;
+    color: white !important;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.1s;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+#btnRotate {
+    background: rgba(255, 152, 0, 0.9) !important;
+    font-size: clamp(14px, 3.5vw, 18px) !important;
+    width: clamp(100px, 25vw, 150px) !important;
+    height: clamp(45px, 11vw, 55px) !important;
+}
+
+.action-buttons {
+    display: flex !important;
+    visibility: visible !important;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: inline-block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    padding: clamp(10px, 2.5vw, 15px) clamp(20px, 5vw, 30px) !important;
+    font-size: clamp(0.9em, 2.8vw, 1.1em) !important;
+    font-weight: bold;
+    border: 3px solid #555 !important;
+    border-radius: 10px;
+    color: white !important;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.1s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    min-width: clamp(80px, 20vw, 120px);
+    flex-shrink: 0;
+}
+

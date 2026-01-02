@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="经典俄罗斯方块游戏，支持多种复杂方块">
+    <title>俄罗斯方块 - Tetris</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="tetris.css">
+    <link rel="stylesheet" href="tetris-difficulty.css">
+    <link rel="stylesheet" href="tetris-controls-fix.css">
+</head>
+<body>
+    <!-- 难度选择菜单 -->
+    <div id="difficultyMenu" class="difficulty-menu">
+        <div class="difficulty-content">
+            <h2>选择难度</h2>
+            <div class="difficulty-buttons">
+                <button class="difficulty-btn easy-btn" data-difficulty="easy">简单</button>
+                <button class="difficulty-btn medium-btn" data-difficulty="medium">中等</button>
+                <button class="difficulty-btn hard-btn" data-difficulty="hard">困难</button>
+            </div>
+            <div class="difficulty-info">
+                <p id="difficultyDesc">选择一个难度开始游戏</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="game-container">
+        <div class="game-header">
+            <h1>俄罗斯方块</h1>
+            <div class="difficulty-display">
+                <span>难度: <span id="currentDifficulty">简单</span></span>
+                <button id="changeDifficulty" class="change-difficulty-btn">更换</button>
+            </div>
+            <div class="game-info">
+                <div class="info-item">
+                    <span>得分: </span>
+                    <span id="score">0</span>
+                </div>
+                <div class="info-item">
+                    <span>等级: </span>
+                    <span id="level">1</span>
+                </div>
+                <div class="info-item">
+                    <span>行数: </span>
+                    <span id="lines">0</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <canvas id="gameCanvas"></canvas>
+            <div class="next-piece-container">
+                <div class="next-label">下一个</div>
+                <canvas id="nextCanvas"></canvas>
+            </div>
+        </div>
+        
+        <!-- 速度控制 -->
+        <div class="speed-control">
+            <label for="speedSlider">下降速度: </label>
+            <input type="range" id="speedSlider" min="1" max="10" value="5" step="1">
+            <span id="speedValue">5</span>
+        </div>
+        
+        <!-- 移动端虚拟控制按钮 -->
+        <div id="mobileControls" class="mobile-controls">
+            <div class="control-pad">
+                <button class="control-btn" id="btnRotate" data-action="rotate">旋转</button>
+                <div class="control-row">
+                    <button class="control-btn" id="btnLeft" data-action="left">←</button>
+                    <button class="control-btn" id="btnDown" data-action="down">↓</button>
+                    <button class="control-btn" id="btnRight" data-action="right">→</button>
+                </div>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn pause-btn" id="btnPause">暂停</button>
+                <button class="action-btn restart-btn" id="btnRestart">重开</button>
+            </div>
+        </div>
+        
+        <div id="gameOver" class="game-over hidden">
+            <div class="game-over-content">
+                <h2 id="gameOverTitle">游戏结束</h2>
+                <p id="gameOverMessage">最终得分: <span id="finalScore">0</span></p>
+                <button id="restartBtn">重新开始</button>
+            </div>
+        </div>
+        
+        <div id="gamePaused" class="game-paused hidden">
+            <div class="paused-content">
+                <h2>游戏暂停</h2>
+                <button id="resumeBtn">继续游戏</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="tetris.js"></script>
+    <script>
+        // 注册Service Worker（PWA支持）
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then((registration) => {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch((error) => {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+        
+        // 显示安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // 可以在这里显示自定义的安装按钮
+            console.log('可以安装为应用');
+        });
+    </script>
+</body>
+</html>
+
